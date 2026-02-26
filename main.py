@@ -5,7 +5,7 @@ from analisis_ventas.infrastructure.database.sql_server_repository import SQLSer
 from analisis_ventas.application.use_cases.etl_ventas import ETLVentas
 
 DB_SERVER = "LocalHost"
-DB_NAME = "DB_Analisis_Ventas"
+DB_NAME = "DB_SistemaVentas"
 DB_USER = "Usuario21"
 DB_PASS = "1234"
 

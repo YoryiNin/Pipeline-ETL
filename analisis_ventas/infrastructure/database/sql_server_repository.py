@@ -20,7 +20,7 @@ class SQLServerRepository:
         conn = self.get_connection()
         cur = conn.cursor()
         try:
-            cur.execute(f"DELETE FROM AnalisisVentas.{tabla}")
+            cur.execute(f"DELETE FROM dbo.{tabla}")
             conn.commit()
             print(f"Tabla {tabla} limpiada")
         finally:
@@ -41,17 +41,17 @@ class SQLServerRepository:
 
         try:
             if identity:
-                cur.execute(f"SET IDENTITY_INSERT AnalisisVentas.{tabla} ON")
+                cur.execute(f"SET IDENTITY_INSERT dbo.{tabla} ON")
 
             columnas = ', '.join(df.columns)
             placeholders = ', '.join(['?'] * len(df.columns))
 
-            sql = f"INSERT INTO AnalisisVentas.{tabla} ({columnas}) VALUES ({placeholders})"
+            sql = f"INSERT INTO dbo.{tabla} ({columnas}) VALUES ({placeholders})"
 
             cur.executemany(sql, [tuple(x) for x in df.values])
 
             if identity:
-                cur.execute(f"SET IDENTITY_INSERT AnalisisVentas.{tabla} OFF")
+                cur.execute(f"SET IDENTITY_INSERT dbo.{tabla} OFF")
 
             conn.commit()
             print(f"{len(df)} filas insertadas en {tabla}")
